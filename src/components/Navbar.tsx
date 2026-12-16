@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-import { logo, nav } from '../content'
+import { logo } from '../content'
 import { useI18n } from '../i18n'
 import { scrollToId, useLenis } from '../motion'
 import { Magnetic } from './Magnetic'
@@ -89,11 +89,17 @@ export function Navbar({ visible }: NavbarProps) {
   const openContact = () => openPage('/contact')
   const openAbout = () => openPage('/about')
 
-  const hrefFor = (id: string) => (id === 'contact' ? '/contact' : id === 'story' ? '/about' : `/#${id}`)
+  const menu = [
+    { id: 'home', href: '/#home' },
+    { id: 'products', href: '/#products' },
+    { id: 'operations', href: '/#operations' },
+    { id: 'about', href: '/about' },
+    { id: 'contact', href: '/contact' },
+  ] as const
 
-  const follow = (id: string) => {
-    if (id === 'contact') openContact()
-    else if (id === 'story') openAbout()
+  const follow = (id: (typeof menu)[number]['id']) => {
+    if (id === 'about') openAbout()
+    else if (id === 'contact') openContact()
     else go(id)
   }
 
@@ -112,12 +118,12 @@ export function Navbar({ visible }: NavbarProps) {
         <img src={logo} alt="" />
       </a>
       <nav className="nav__links" aria-label="Primary">
-        {nav.map(([, id]) => (
+        {menu.map((item) => (
           <a
-            key={id}
-            href={hrefFor(id)}
-            onClick={(event) => { event.preventDefault(); follow(id) }}
-          >{t.nav[id]}</a>
+            key={item.id}
+            href={item.href}
+            onClick={(event) => { event.preventDefault(); follow(item.id) }}
+          >{t.nav[item.id]}</a>
         ))}
       </nav>
       <LangFlags />
@@ -143,16 +149,16 @@ export function Navbar({ visible }: NavbarProps) {
                 <button type="button" aria-label={t.closeMenu} onClick={() => setOpen(false)}><X size={20} /></button>
               </div>
             </div>
-            {nav.map(([, id], index) => (
+            {menu.map((item, index) => (
               <motion.a
-                key={id}
-                href={hrefFor(id)}
+                key={item.id}
+                href={item.href}
                 initial={{ y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.16 + index * 0.05, duration: 0.55 }}
-                onClick={(event) => { event.preventDefault(); follow(id) }}
+                onClick={(event) => { event.preventDefault(); follow(item.id) }}
               >
-                {t.nav[id]}
+                {t.nav[item.id]}
               </motion.a>
             ))}
             <motion.a

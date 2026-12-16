@@ -12,7 +12,7 @@ export type Copy = {
   openMenu: string
   closeMenu: string
   homeLabel: string
-  nav: { story: string; products: string; why: string; contact: string; home: string; enquire: string }
+  nav: { story: string; products: string; why: string; operations: string; about: string; contact: string; home: string; enquire: string }
   hero: { kicker: string; line1: string; line2: string; copy: string; cta: string; scroll: string; loading: string }
   story: { lines: [string, string]; alt: string }
   products: {
@@ -96,6 +96,8 @@ const en: Copy = {
     story: 'About Manglie',
     products: 'Products',
     why: 'Why Manglie',
+    operations: 'Operations',
+    about: 'About Us',
     contact: 'Contact',
     home: 'Home',
     enquire: 'Enquire',
@@ -268,6 +270,8 @@ const nl: Copy = {
     story: 'Over Manglie',
     products: 'Producten',
     why: 'Waarom Manglie',
+    operations: 'Operaties',
+    about: 'Over ons',
     contact: 'Contact',
     home: 'Home',
     enquire: 'Aanvragen',

@@ -49,6 +49,7 @@
 .nav__lang.is-selected::after { content: ''; position: absolute; left: 3px; right: 3px; bottom: -6px; height: 2px; background: #fff200; }
 .nav__sheet-tools { display: flex; align-items: center; gap: 14px; }
 .nav__menu, .nav__sheet { display: none; }
+.nav__menu { flex-shrink: 0; }
 
 .hero { position: relative; height: 420svh; background: #1f419b; color: #fff200; }
 .hero__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #1f419b; z-index: 2; }
@@ -239,10 +240,10 @@
   .cursor.is-hot { transform: scale(1.6); background: rgba(214,180,76,.35); }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1180px) {
   .nav__links, .nav__cta { display: none; }
   .nav > .nav__langs { margin-left: auto; }
-  .nav__menu { display: grid; place-items: center; margin-left: 14px; width: 44px; height: 44px; border: 0; background: #fff200; color: #1f419b; }
+  .nav__menu { display: grid; place-items: center; margin-left: 14px; width: 44px; height: 44px; border: 0; border-radius: 8px; background: #fff200; color: #1f419b; }
   .nav__sheet { position: fixed; inset: 0; z-index: 45; display: none; flex-direction: column; justify-content: center; gap: 18px; padding: 96px 28px; background: #1f419b; color: #ffffff; }
   .nav__sheet.is-open { display: flex; }
   .nav__sheet-bar { position: absolute; top: 16px; left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between; }
@@ -250,6 +251,8 @@
   .nav__sheet a:not(.btn) { font-size: 32px; line-height: 1.2; transition: color .35s ease; }
   .nav__sheet a:not(.btn):hover { color: #fff200; }
   .nav__sheet .btn { align-self: flex-start; margin-top: 8px; }
+}
+@media (max-width: 899px) {
   .about { grid-template-columns: 1fr; gap: 24px; padding: 56px 20px 40px; }
   .about h2 { font-size: clamp(42px, 11vw, 60px); }
   .commit, .footer__cols { grid-template-columns: 1fr; }
