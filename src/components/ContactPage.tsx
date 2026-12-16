@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { playContactPage } from '../animations/later'
 import { companies, telHref } from '../companies'
 import { useI18n } from '../i18n'
+import './ContactPage.css'
 
 export function ContactPage() {
   const { t } = useI18n()
@@ -33,7 +34,7 @@ export function ContactPage() {
 
   return (
     <article className="page-contact" ref={rootRef}>
-      <header className="page-hero">
+      <header className="page-hero contact-hero">
         <div className="page-hero__copy">
           <h1 className="page-hero__title">{t.contact.title}</h1>
           <p className="page-hero__sub">{t.contact.sub}</p>

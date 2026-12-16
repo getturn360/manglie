@@ -18,12 +18,14 @@ import './App.css'
 
 const AboutPage = lazy(() => import('./components/AboutPage').then((module) => ({ default: module.AboutPage })))
 const ContactPage = lazy(() => import('./components/ContactPage').then((module) => ({ default: module.ContactPage })))
+const ProductsPage = lazy(() => import('./components/ProductsPage').then((module) => ({ default: module.ProductsPage })))
 
 export default function App() {
   const page = useMemo(() => {
     const path = window.location.pathname.replace(/\/$/, '')
     if (path === '/about') return 'about'
     if (path === '/contact') return 'contact'
+    if (path === '/products') return 'products'
     return 'home'
   }, [])
   const reduced = useMemo(() => prefersReducedMotion(), [])
@@ -109,7 +111,7 @@ export default function App() {
       {ready && !reduced && <Cursor />}
       <Navbar visible={ready} />
       <main>
-        {page === 'about' ? <Suspense fallback={null}><AboutPage /></Suspense> : page === 'contact' ? <Suspense fallback={null}><ContactPage /></Suspense> : (
+        {page === 'about' ? <Suspense fallback={null}><AboutPage /></Suspense> : page === 'contact' ? <Suspense fallback={null}><ContactPage /></Suspense> : page === 'products' ? <Suspense fallback={null}><ProductsPage /></Suspense> : (
           <>
             <Hero alive={ready} />
             <Story />

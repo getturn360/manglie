@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { playOperations } from '../animations/operations'
 import { operations } from '../content'
 import { useI18n } from '../i18n'
+import { ProductionFlow } from './ProductionFlow'
 
 export function Operations() {
   const { t } = useI18n()
@@ -26,6 +27,7 @@ export function Operations() {
   }, [])
 
   return (
+    <>
     <section className="ops" id="operations" ref={rootRef} aria-label={t.operations.label}>
       <div className="ops__pin">
         <div className="ops__track">
@@ -68,5 +70,7 @@ export function Operations() {
         </div>
       </div>
     </section>
+    <ProductionFlow />
+    </>
   )
 }

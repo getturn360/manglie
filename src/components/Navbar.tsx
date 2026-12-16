@@ -77,7 +77,7 @@ export function Navbar({ visible }: NavbarProps) {
     window.location.assign(id === 'home' ? '/#home' : `/#${id}`)
   }
 
-  const openPage = (path: '/about' | '/contact') => {
+  const openPage = (path: '/about' | '/contact' | '/products') => {
     setOpen(false)
     if (window.location.pathname.replace(/\/$/, '') === path) {
       window.scrollTo(0, 0)
@@ -91,7 +91,7 @@ export function Navbar({ visible }: NavbarProps) {
 
   const menu = [
     { id: 'home', href: '/#home' },
-    { id: 'products', href: '/#products' },
+    { id: 'products', href: '/products' },
     { id: 'operations', href: '/#operations' },
     { id: 'about', href: '/about' },
     { id: 'contact', href: '/contact' },
@@ -100,6 +100,7 @@ export function Navbar({ visible }: NavbarProps) {
   const follow = (id: (typeof menu)[number]['id']) => {
     if (id === 'about') openAbout()
     else if (id === 'contact') openContact()
+    else if (id === 'products') openPage('/products')
     else go(id)
   }
 

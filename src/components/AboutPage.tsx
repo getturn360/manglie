@@ -81,7 +81,7 @@ export function AboutPage() {
   return (
     <article className="about-page" ref={rootRef}>
       <header className="about-hero">
-        <img className="about-hero__bg" src={aboutImages.building} alt={aboutCopy.buildingAlt} fetchPriority="high" decoding="async" />
+        <img className="about-hero__bg" src="/ofc2.avif" alt={aboutCopy.buildingAlt} fetchPriority="high" decoding="async" />
         <div className="about-hero__content">
           <h1 className="about-hero__title">{aboutCopy.heroTitle}</h1>
         </div>
