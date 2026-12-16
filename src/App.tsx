@@ -127,5 +127,5 @@ export default function App() {
 
 function SkipLink() {
   const { t } = useI18n()
-  return <a className="skip" href="#home">{t.skip}</a>
+  return <a className="skip" href="/#home">{t.skip}</a>
 }

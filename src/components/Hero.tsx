@@ -111,12 +111,12 @@ export function Hero({ alive }: HeroProps) {
             </h1>
             <p className="hero__copy">{t.hero.copy}</p>
             <Magnetic>
-              <a className="btn hero__cta" href="#products" onClick={(event) => { event.preventDefault(); scrollToId(lenis, 'products') }}>
+              <a className="btn hero__cta" href="/#products" onClick={(event) => { event.preventDefault(); scrollToId(lenis, 'products') }}>
                 {t.hero.cta}
               </a>
             </Magnetic>
           </div>
-          <a className="hero__scroll" href="#story" onClick={(event) => { event.preventDefault(); scrollToId(lenis, 'story') }}>
+          <a className="hero__scroll" href="/#story" onClick={(event) => { event.preventDefault(); scrollToId(lenis, 'story') }}>
             <span>{t.hero.scroll}</span>
             <i />
           </a>

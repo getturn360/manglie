@@ -27,7 +27,7 @@ export function Footer() {
   return (
     <footer className="footer" ref={rootRef}>
       <div className="footer__top">
-        <a href="#home" onClick={go('home')} aria-label={t.homeLabel}>
+        <a href="/#home" onClick={go('home')} aria-label={t.homeLabel}>
           <img src={logo} alt="Manglie" />
         </a>
         <p>{company}</p>
@@ -36,22 +36,22 @@ export function Footer() {
       <div className="footer__cols">
         <div>
           <h2>{t.footer.explore}</h2>
-          <a href="#home" onClick={go('home')}>{t.nav.home}</a>
+          <a href="/#home" onClick={go('home')}>{t.nav.home}</a>
           {nav.map(([, id]) => (
-            <a key={id} href={`#${id}`} onClick={go(id)}>{t.nav[id]}</a>
+            <a key={id} href={`/#${id}`} onClick={go(id)}>{t.nav[id]}</a>
           ))}
         </div>
         <div>
           <h2>{t.footer.products}</h2>
           {products.map((product) => (
-            <a key={product.id} href="#products" onClick={go('products')}>{product.title}</a>
+            <a key={product.id} href="/#products" onClick={go('products')}>{product.title}</a>
           ))}
         </div>
         <div>
           <h2>{t.footer.company}</h2>
           <p>{company}</p>
           <p>{t.footer.blurb}</p>
-          <a href="#contact" onClick={go('contact')}>{t.footer.enquiries}</a>
+          <a href="/#contact" onClick={go('contact')}>{t.footer.enquiries}</a>
         </div>
       </div>
       <div className="footer__base">

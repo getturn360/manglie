@@ -89,7 +89,7 @@ export function Navbar({ visible }: NavbarProps) {
   const openContact = () => openPage('/contact')
   const openAbout = () => openPage('/about')
 
-  const hrefFor = (id: string) => (id === 'contact' ? '/contact' : id === 'story' ? '/about' : `#${id}`)
+  const hrefFor = (id: string) => (id === 'contact' ? '/contact' : id === 'story' ? '/about' : `/#${id}`)
 
   const follow = (id: string) => {
     if (id === 'contact') openContact()
@@ -108,7 +108,7 @@ export function Navbar({ visible }: NavbarProps) {
 
   return (
     <header className={`nav ${visible ? 'is-on' : ''} ${scrolled ? 'is-solid' : ''}`}>
-      <a className="nav__logo" href="#home" aria-label={t.homeLabel} onClick={(event) => { event.preventDefault(); go('home') }}>
+      <a className="nav__logo" href="/#home" aria-label={t.homeLabel} onClick={(event) => { event.preventDefault(); go('home') }}>
         <img src={logo} alt="" />
       </a>
       <nav className="nav__links" aria-label="Primary">
@@ -122,7 +122,7 @@ export function Navbar({ visible }: NavbarProps) {
       </nav>
       <LangFlags />
       <Magnetic>
-        <a className="btn btn--gold nav__cta" href="#contact" onClick={(event) => { event.preventDefault(); enquire() }}>{t.nav.enquire}</a>
+        <a className="btn btn--gold nav__cta" href="/#contact" onClick={(event) => { event.preventDefault(); enquire() }}>{t.nav.enquire}</a>
       </Magnetic>
       <button className="nav__menu" type="button" aria-label={t.openMenu} aria-expanded={open} onClick={() => setOpen(true)}>
         <Menu size={20} />
@@ -157,7 +157,7 @@ export function Navbar({ visible }: NavbarProps) {
             ))}
             <motion.a
               className="btn btn--gold"
-              href="#contact"
+              href="/#contact"
               initial={{ y: 24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.48, duration: 0.55 }}
