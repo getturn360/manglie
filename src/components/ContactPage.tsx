@@ -44,7 +44,7 @@ export function ContactPage() {
           {companies.map((company) => (
             <article className="company-card" key={company.name}>
               <div className="company-card__media">
-                <img src={company.image} alt={company.name} width={1200} height={800} />
+                <img src={company.image} alt={company.name} width={1200} height={800} loading="lazy" decoding="async" />
               </div>
               <div className="company-card__body">
                 <h2>{company.name}</h2>

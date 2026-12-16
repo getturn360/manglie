@@ -1,10 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { AboutPage } from './components/AboutPage'
 import { Close } from './components/Close'
-import { ContactPage } from './components/ContactPage'
 import { Cursor } from './components/Cursor'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
@@ -17,6 +15,9 @@ import { Why } from './components/Why'
 import { LanguageProvider, useI18n } from './i18n'
 import { LenisContext, prefersReducedMotion } from './motion'
 import './App.css'
+
+const AboutPage = lazy(() => import('./components/AboutPage').then((module) => ({ default: module.AboutPage })))
+const ContactPage = lazy(() => import('./components/ContactPage').then((module) => ({ default: module.ContactPage })))
 
 export default function App() {
   const page = useMemo(() => {
@@ -108,7 +109,7 @@ export default function App() {
       {ready && !reduced && <Cursor />}
       <Navbar visible={ready} />
       <main>
-        {page === 'about' ? <AboutPage /> : page === 'contact' ? <ContactPage /> : (
+        {page === 'about' ? <Suspense fallback={null}><AboutPage /></Suspense> : page === 'contact' ? <Suspense fallback={null}><ContactPage /></Suspense> : (
           <>
             <Hero alive={ready} />
             <Story />

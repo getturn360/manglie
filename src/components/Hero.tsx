@@ -26,7 +26,8 @@ export function Hero({ alive }: HeroProps) {
   const rootRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const meterRef = useRef<HTMLElement>(null)
-  const framesRef = useRef<HTMLImageElement[]>([])
+  const framesRef = useRef<Array<HTMLImageElement | undefined>>([])
+  const repaintRef = useRef<(() => void) | null>(null)
   const { t } = useI18n()
   const lenis = useLenis()
   const [ready, setReady] = useState(false)
@@ -44,22 +45,26 @@ export function Hero({ alive }: HeroProps) {
   }, [])
 
   useEffect(() => {
+    const frames = new Array<HTMLImageElement | undefined>(heroFrames.length)
+    framesRef.current = frames
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let opened = false
     const loader = loadHeroFrames(heroFrames, (image, index, loaded, total) => {
-      if (index === 0 && canvasRef.current) drawHeroFrame(canvasRef.current, image)
+      frames[index] = image
       const meter = meterRef.current
       if (meter) meter.style.transform = `scaleX(${loaded / total})`
-    })
-    let cancelled = false
-    loader.promise.then((frames) => {
-      if (cancelled) return
-      framesRef.current = frames
-      setReady(true)
-    }).catch(() => {
-      if (!cancelled) setReady(false)
+      if (index === 0 && canvasRef.current) drawHeroFrame(canvasRef.current, image)
+      if (!opened && index === 0) {
+        opened = true
+        setReady(true)
+        if (reduced) queueMicrotask(() => loader.cancel())
+      } else {
+        repaintRef.current?.()
+      }
     })
     return () => {
-      cancelled = true
       loader.cancel()
+      repaintRef.current = null
       framesRef.current = []
     }
   }, [])
@@ -82,7 +87,7 @@ export function Hero({ alive }: HeroProps) {
     const ctx = gsap.context(() => {
       if (alive) playHeroEntrance(root)
     }, root)
-    stop = playHeroFrames(root, canvas, frames)
+    stop = playHeroFrames(root, canvas, frames, (repaint) => { repaintRef.current = repaint })
     return () => {
       stop()
       ctx.revert()

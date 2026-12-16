@@ -8,7 +8,7 @@ import { scrollToId, useLenis } from '../motion'
 
 const COUNT = products.length
 const LOOP = [...products, ...products, ...products]
-const INTERVAL = 4600
+const INTERVAL = 3000
 const TRANSITION = 880
 
 export function Products() {
@@ -44,60 +44,66 @@ export function Products() {
 
   useEffect(() => {
     const root = rootRef.current
-    if (!root) return
+    const carousel = root?.querySelector<HTMLElement>('.showcase')
+    if (!root || !carousel) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
     let timer = 0
     let inView = false
     let hidden = document.hidden
-    let pointer = false
-    const reduced = motion.matches
-    setStill(reduced)
+    let hovering = false
+    setStill(motion.matches)
 
-    const stop = () => window.clearInterval(timer)
+    const stop = () => {
+      window.clearTimeout(timer)
+      timer = 0
+    }
     const start = () => {
       stop()
-      if (reduced || !inView || hidden || pointer) return
-      timer = window.setInterval(() => {
+      if (motion.matches || !inView || hidden || hovering) return
+      timer = window.setTimeout(() => {
+        timer = 0
         setAnimate(true)
         setCursor((current) => current + 1)
+        start()
       }, INTERVAL)
     }
-    const update = () => {
-      if (reduced || !inView || hidden || pointer) stop()
-      else start()
+    sync.current = () => {
+      hovering = false
+      start()
     }
-    sync.current = update
 
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting
-      update()
-    }, { threshold: 0.28 })
-    observer.observe(root)
+      start()
+    }, { threshold: 0.2 })
+    observer.observe(carousel)
 
     const onMotion = () => {
       setStill(motion.matches)
-      update()
+      start()
     }
     const onVis = () => {
       hidden = document.hidden
-      update()
+      start()
     }
-    const onEnter = () => {
-      pointer = true
-      update()
+    const onEnter = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return
+      hovering = true
+      stop()
     }
-    const onLeave = () => {
-      pointer = false
+    const onLeave = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return
+      hovering = false
       setHoverId(null)
-      update()
+      start()
     }
 
     motion.addEventListener('change', onMotion)
     document.addEventListener('visibilitychange', onVis)
     if (fine.matches) {
-      root.addEventListener('pointerenter', onEnter)
-      root.addEventListener('pointerleave', onLeave)
+      carousel.addEventListener('pointerenter', onEnter)
+      carousel.addEventListener('pointerleave', onLeave)
     }
 
     return () => {
@@ -105,8 +111,8 @@ export function Products() {
       observer.disconnect()
       motion.removeEventListener('change', onMotion)
       document.removeEventListener('visibilitychange', onVis)
-      root.removeEventListener('pointerenter', onEnter)
-      root.removeEventListener('pointerleave', onLeave)
+      carousel.removeEventListener('pointerenter', onEnter)
+      carousel.removeEventListener('pointerleave', onLeave)
     }
   }, [])
 
@@ -195,6 +201,9 @@ export function Products() {
                     width={480}
                     height={480}
                     draggable={false}
+                    decoding="async"
+                    loading={abs === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={abs === 0 ? 'high' : 'low'}
                   />
                 </span>
               )

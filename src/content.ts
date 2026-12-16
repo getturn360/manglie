@@ -23,7 +23,7 @@ export const heroFrames = Array.from({ length: heroFrameCount }, (_, index) => {
 
 export const heroFinal = '/hero/frame09.png'
 export const heroProduct = '/hero/product.png'
-export const heroProductVertical = '/hero/product-verrtical.png'
+export const heroProductVertical = '/hero/product-verrtical.webp'
 
 export const nav = [
   ['About Manglie', 'story'],
@@ -33,7 +33,7 @@ export const nav = [
 ] as const
 
 export const about = {
-  image: '/hero/product-verrtical.png',
+  image: '/hero/product-verrtical.webp',
   width: 1252,
   height: 800,
   alt: 'Manglie Long Grain Super and Breuk III rice packs',
@@ -97,7 +97,9 @@ export const operations = [
     number: '01',
     title: 'The Beginning',
     text: 'The journey starts in the field, where the rice is grown before it moves on to be prepared.',
-    image: '/operations/field.jpg',
+    image: '/operations/field.webp',
+    width: 1536,
+    height: 1024,
     alt: 'Rice plants ripening in a field at sunrise',
   },
   {
@@ -105,7 +107,9 @@ export const operations = [
     number: '02',
     title: 'Processing',
     text: 'After the harvest, the grain goes through processing — the working stage between the field and the finished selection.',
-    image: '/operations/processing.jpg',
+    image: '/operations/processing.webp',
+    width: 1600,
+    height: 1600,
     alt: 'Processing machines arranged along a mill aisle',
   },
   {
@@ -113,7 +117,9 @@ export const operations = [
     number: '03',
     title: 'Cleaning & Grading',
     text: 'Cleaning and grading sort the grain, so each selection can be set apart before it is packed.',
-    image: '/operations/grading.jpeg',
+    image: '/operations/grading.webp',
+    width: 1536,
+    height: 1024,
     alt: 'Two people reviewing rice samples in a Manglie facility',
   },
   {
@@ -121,7 +127,9 @@ export const operations = [
     number: '04',
     title: 'Packaging',
     text: 'Packaging places the rice into its pack, ready to leave the line.',
-    image: '/operations/packaging.jpeg',
+    image: '/operations/packaging.webp',
+    width: 1402,
+    height: 935,
     alt: 'Manglie packs moving along a packaging line',
   },
   {
@@ -129,7 +137,9 @@ export const operations = [
     number: '05',
     title: 'Distribution',
     text: 'Distribution carries the packed rice onward, from the works toward the kitchens that use it.',
-    image: '/operations/distribution.jpeg',
+    image: '/operations/distribution.webp',
+    width: 1526,
+    height: 859,
     alt: 'Packed Manglie rice being loaded for distribution',
   },
 ] as const

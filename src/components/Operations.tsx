@@ -39,8 +39,11 @@ export function Operations() {
                 <img
                   src={item.image}
                   alt={t.operations.items[item.id].alt}
+                  width={item.width}
+                  height={item.height}
                   draggable={false}
-                  loading={index === 0 ? 'eager' : 'lazy'}
+                  loading="lazy"
+                  decoding="async"
                 />
               </figure>
               <div className="ops__copy">

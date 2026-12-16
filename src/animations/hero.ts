@@ -29,34 +29,45 @@ export function loadHeroFrames(
   sources: readonly string[],
   onFrame: (image: HTMLImageElement, index: number, loaded: number, total: number) => void,
 ) {
-  const images = new Array<HTMLImageElement>(sources.length)
+  const images = new Array<HTMLImageElement | undefined>(sources.length)
   let loaded = 0
   let cursor = 0
+  let active = 0
   let stopped = false
   const total = sources.length
+  const concurrency = 3
 
-  const promise = new Promise<HTMLImageElement[]>((resolve, reject) => {
+  const promise = new Promise<Array<HTMLImageElement | undefined>>((resolve) => {
     const pump = () => {
-      if (stopped || cursor >= total) return
-      const index = cursor
-      cursor += 1
-      const image = new Image()
-      image.decoding = 'async'
-      image.src = sources[index]
-      image.onload = () => {
-        if (stopped) return
-        images[index] = image
-        loaded += 1
-        onFrame(image, index, loaded, total)
-        if (loaded === total) resolve(images)
-        else pump()
+      if (stopped) return
+      if (cursor >= total && active === 0) {
+        resolve(images)
+        return
       }
-      image.onerror = () => {
-        if (!stopped) reject(new Error(sources[index]))
+      while (!stopped && active < concurrency && cursor < total) {
+        const index = cursor
+        cursor += 1
+        active += 1
+        const image = new Image()
+        image.decoding = 'async'
+        image.fetchPriority = index < 24 ? 'high' : 'low'
+        image.onload = () => {
+          active -= 1
+          if (stopped) return
+          images[index] = image
+          loaded += 1
+          onFrame(image, index, loaded, total)
+          if (loaded === total) resolve(images)
+          else pump()
+        }
+        image.onerror = () => {
+          active -= 1
+          if (!stopped) pump()
+        }
+        image.src = sources[index]
       }
     }
-    const workers = Math.min(8, total)
-    for (let i = 0; i < workers; i += 1) pump()
+    pump()
   })
 
   return {
@@ -82,19 +93,48 @@ export function playHeroEntrance(root: HTMLElement) {
   return entrance
 }
 
-export function playHeroFrames(root: HTMLElement, canvas: HTMLCanvasElement, frames: HTMLImageElement[]) {
+function nearestFrame(frames: readonly (HTMLImageElement | undefined)[], index: number) {
+  const exact = frames[index]
+  if (exact) return { image: exact, exact: true }
+  for (let i = index - 1; i >= 0; i -= 1) {
+    const image = frames[i]
+    if (image) return { image, exact: false }
+  }
+  for (let i = index + 1; i < frames.length; i += 1) {
+    const image = frames[i]
+    if (image) return { image, exact: false }
+  }
+  return null
+}
+
+export function playHeroFrames(
+  root: HTMLElement,
+  canvas: HTMLCanvasElement,
+  frames: readonly (HTMLImageElement | undefined)[],
+  bindRepaint?: (repaint: () => void) => void,
+) {
   const overlay = root.querySelector<HTMLElement>('.hero__overlay')
   let shown = -1
+  let shownExact = false
   let target = 0
   let raf = 0
   let overlayOpacity = -1
 
   const paint = (index: number) => {
-    const image = frames[index]
-    if (!image || index === shown) return
+    const found = nearestFrame(frames, index)
+    if (!found) return
+    if (shown === index && (shownExact || !found.exact)) return
     shown = index
-    drawHeroFrame(canvas, image)
+    shownExact = found.exact
+    drawHeroFrame(canvas, found.image)
   }
+
+  const repaint = () => {
+    if (shownExact) return
+    shown = -1
+    paint(target)
+  }
+  bindRepaint?.(repaint)
 
   const render = () => {
     raf = 0

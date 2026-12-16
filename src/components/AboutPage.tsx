@@ -81,7 +81,7 @@ export function AboutPage() {
   return (
     <article className="about-page" ref={rootRef}>
       <header className="about-hero">
-        <img className="about-hero__bg" src={aboutImages.building} alt={aboutCopy.buildingAlt} />
+        <img className="about-hero__bg" src={aboutImages.building} alt={aboutCopy.buildingAlt} fetchPriority="high" decoding="async" />
         <div className="about-hero__content">
           <h1 className="about-hero__title">{aboutCopy.heroTitle}</h1>
         </div>
@@ -91,7 +91,7 @@ export function AboutPage() {
         <div className="about-split">
           <p className="about-reveal about-copy">{aboutCopy.history}</p>
           <figure className="about-photo about-photo--portrait about-reveal">
-            <img src={aboutImages.statue} alt={aboutCopy.statueAlt} />
+            <img src={aboutImages.statue} alt={aboutCopy.statueAlt} loading="lazy" decoding="async" />
           </figure>
         </div>
       </section>
@@ -105,7 +105,7 @@ export function AboutPage() {
               <p className="about-copy">{aboutCopy.legacyBody}</p>
             </div>
             <figure className="about-photo about-photo--wide about-reveal">
-              <img src={aboutImages.ceo} alt={aboutCopy.ceoAlt} />
+              <img src={aboutImages.ceo} alt={aboutCopy.ceoAlt} loading="lazy" decoding="async" />
             </figure>
           </div>
         </div>
@@ -115,7 +115,7 @@ export function AboutPage() {
         <div className="about-split">
           <p className="about-reveal about-copy">{aboutCopy.values}</p>
           <figure className="about-photo about-photo--wide about-reveal">
-            <img src={aboutImages.production} alt={aboutCopy.productionAlt} />
+            <img src={aboutImages.production} alt={aboutCopy.productionAlt} loading="lazy" decoding="async" />
           </figure>
         </div>
       </section>
@@ -127,7 +127,7 @@ export function AboutPage() {
             <p className="about-copy">{aboutCopy.sluis}</p>
           </div>
           <figure className="about-photo about-photo--portrait about-reveal">
-            <img src={aboutImages.cocoa} alt={aboutCopy.cocoaAlt} />
+            <img src={aboutImages.cocoa} alt={aboutCopy.cocoaAlt} loading="lazy" decoding="async" />
           </figure>
         </div>
       </section>

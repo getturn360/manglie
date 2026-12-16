@@ -47,7 +47,7 @@ export function Story() {
         </p>
       </div>
       <figure className="about__packs">
-        <img src={about.image} alt={t.story.alt} width={about.width} height={about.height} />
+        <img src={about.image} alt={t.story.alt} width={about.width} height={about.height} loading="lazy" decoding="async" />
       </figure>
     </section>
   )
