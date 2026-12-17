@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type ComponentType, type SVGProps } from 'reac
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Globe, Leaf, MapPin, Tractor, Warehouse, Wheat } from 'lucide-react'
-import { logo } from '../content'
+import { useI18n } from '../i18n'
 import './ProductionFlow.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -43,6 +43,8 @@ const stages: { label: string; Icon: ComponentType<GlyphProps>; place: string; t
 ]
 
 export function ProductionFlow() {
+  const { t } = useI18n()
+  const diagram = t.operations.diagram
   const rootRef = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -89,10 +91,6 @@ export function ProductionFlow() {
 
   return (
     <section className="cycle" ref={rootRef} aria-label="Production and distribution">
-      <div className="cycle__sky">
-        <img className="cycle__logo" src={logo} alt="Manglie" />
-      </div>
-
       <div className="cycle__board">
         <div className="cycle__fan">
           <p className="cycle__kicker">Operation</p>
@@ -100,7 +98,7 @@ export function ProductionFlow() {
             <div className="cycle__orb-in cycle__orb-in--prod">
               <span className="cycle__cap" aria-hidden="true" />
               <Wheat className="cycle__glyph cycle__glyph--hub" strokeWidth={1.75} aria-hidden="true" />
-              <span className="cycle__word">Production</span>
+              <span className="cycle__word">{diagram.production}</span>
             </div>
           </div>
 
@@ -112,11 +110,13 @@ export function ProductionFlow() {
                   <div className="cycle__badge">
                     <span className="cycle__badge-cap" aria-hidden="true" />
                     <div className="cycle__node-in">
-                      <Icon className="cycle__glyph" strokeWidth={1.75} aria-hidden="true" />
+                      <span className="cycle__face">
+                        <Icon className="cycle__glyph" strokeWidth={1.75} aria-hidden="true" />
+                      </span>
                     </div>
                   </div>
                 </div>
-                <span className="cycle__label">{stage.label}</span>
+                <span className="cycle__label">{diagram[stage.place as keyof typeof diagram]}</span>
               </div>
             )
           })}
@@ -131,7 +131,7 @@ export function ProductionFlow() {
             <div className="cycle__orb-in cycle__orb-in--dist">
               <span className="cycle__cap" aria-hidden="true" />
               <Hub className="cycle__glyph cycle__glyph--hub" />
-              <span className="cycle__word">Distribution</span>
+              <span className="cycle__word">{diagram.distribution}</span>
             </div>
           </div>
           <div className="cycle__ends">
@@ -141,11 +141,13 @@ export function ProductionFlow() {
                   <div className="cycle__badge">
                     <span className="cycle__badge-cap" aria-hidden="true" />
                     <div className="cycle__node-in">
-                      <MapPin className="cycle__glyph" strokeWidth={1.75} aria-hidden="true" />
+                      <span className="cycle__face">
+                        <MapPin className="cycle__glyph" strokeWidth={1.75} aria-hidden="true" />
+                      </span>
                     </div>
                   </div>
                 </div>
-                <span className="cycle__label">Local</span>
+                <span className="cycle__label">{diagram.local}</span>
               </div>
             </article>
             <article className="cycle__end">
@@ -154,11 +156,13 @@ export function ProductionFlow() {
                   <div className="cycle__badge">
                     <span className="cycle__badge-cap" aria-hidden="true" />
                     <div className="cycle__node-in">
-                      <Globe className="cycle__glyph" strokeWidth={1.75} aria-hidden="true" />
+                      <span className="cycle__face">
+                        <Globe className="cycle__glyph" strokeWidth={1.75} aria-hidden="true" />
+                      </span>
                     </div>
                   </div>
                 </div>
-                <span className="cycle__label">Export</span>
+                <span className="cycle__label">{diagram.export}</span>
               </div>
             </article>
           </div>

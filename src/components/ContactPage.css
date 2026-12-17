@@ -4,7 +4,7 @@
   min-height: 78vh;
   padding: 120px 5vw 72px;
   background-color: #1f419b;
-  background-image: linear-gradient(rgba(16, 32, 84, .46), rgba(16, 32, 84, .4)), url('/contact-landscape.png');
+  background-image: linear-gradient(rgba(31, 65, 155, .46), rgba(31, 65, 155, .4)), url('/contact-landscape.png');
   background-size: cover;
   background-position: center 58%;
   background-repeat: no-repeat;
@@ -14,7 +14,7 @@
 
 .page-contact .contact-hero .page-hero__title,
 .page-contact .contact-hero .page-hero__sub {
-  text-shadow: 0 2px 16px rgba(8, 18, 48, .45);
+  text-shadow: 0 2px 16px rgba(31, 65, 155, .45);
 }
 
 @media (max-width: 1023px) {

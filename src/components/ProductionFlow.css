@@ -2,40 +2,32 @@
   background: #1f419b;
   color: #ffffff;
   overflow: hidden;
-  padding: 0 0 88px;
+  padding: clamp(36px, 5vw, 64px) 0 clamp(56px, 8vw, 88px);
 }
 
-.cycle__sky {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  height: 188px;
-  padding-top: 18px;
-  background: #ffffff;
-  border-bottom-left-radius: 50% 128px;
-  border-bottom-right-radius: 50% 128px;
+.cycle__board {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  container-type: inline-size;
 }
-
-.cycle__logo { height: 96px; width: auto; }
-
-.cycle__board { width: min(920px, calc(100% - 32px)); margin: -18px auto 0; }
 
 .cycle__fan {
   position: relative;
-  width: min(760px, 100%);
-  height: 560px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 78;
   margin: 0 auto;
 }
 
 .cycle__kicker {
   position: absolute;
   z-index: 5;
-  top: 18px;
+  top: 2%;
   left: 50%;
   margin: 0;
   transform: translateX(-50%);
   color: #fff200;
-  font-size: 16px;
+  font-size: min(18px, 4.2cqw);
   font-weight: 700;
   letter-spacing: 0.18em;
   line-height: 1;
@@ -45,12 +37,17 @@
 .cycle__orb--prod {
   position: absolute;
   z-index: 3;
-  top: 38%;
+  top: 43.6%;
   left: 50%;
+  width: 34%;
   transform: translate(-50%, -50%);
 }
 
-.cycle__orb--dist { position: relative; z-index: 2; }
+.cycle__orb--dist {
+  position: relative;
+  z-index: 2;
+  width: 32%;
+}
 
 .cycle__orb-in {
   position: relative;
@@ -58,17 +55,18 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  width: 228px;
-  height: 228px;
-  padding-bottom: 26px;
+  gap: 0.6cqw;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding-bottom: 10%;
   border-radius: 50%;
   background: #ffffff;
   overflow: hidden;
   color: #1f419b;
 }
 
-.cycle__orb-in--dist { width: 214px; height: 214px; }
+.cycle__orb-in--dist { width: 100%; }
 
 .cycle__cap {
   position: absolute;
@@ -84,21 +82,23 @@
   position: relative;
   z-index: 1;
   color: #1f419b;
-  font-size: 26px;
+  font-size: min(26px, 4.6cqw);
   font-weight: 700;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
-.cycle__glyph { position: relative; z-index: 1; width: 40px; height: 40px; color: #1f419b; }
-.cycle__glyph--hub { width: 34px; height: 34px; }
-.cycle__orb-in--dist .cycle__glyph--hub { width: 52px; height: 52px; }
+.cycle__glyph { position: relative; z-index: 1; width: 4.6cqw; height: 4.6cqw; color: #1f419b; }
+.cycle__glyph--hub { width: 5.4cqw; height: 5.4cqw; }
+.cycle__orb-in--dist .cycle__glyph--hub { width: 7cqw; height: 7cqw; }
 
+/* Equal radius, 62.5° steps, through the bottom of the Production circle. */
 .cycle__node { position: absolute; z-index: 4; transform: translate(-50%, -50%); }
-.cycle__node--tillage { top: 40%; left: 28%; }
-.cycle__node--seeding { top: 61%; left: 35%; }
-.cycle__node--harvesting { top: 80%; left: 50%; }
-.cycle__node--drying { top: 61%; left: 65%; }
-.cycle__node--stocking { top: 40%; left: 72%; }
+.cycle__node--tillage { top: 27%; left: 31.6%; }
+.cycle__node--seeding { top: 56.9%; left: 30%; }
+.cycle__node--harvesting { top: 72.4%; left: 50%; }
+.cycle__node--drying { top: 56.9%; left: 70%; }
+.cycle__node--stocking { top: 27%; left: 68.4%; }
 
 .cycle__tilt--tilt-l { transform: rotate(-20deg); }
 .cycle__tilt--tilt-sl { transform: rotate(-10deg); }
@@ -106,11 +106,23 @@
 .cycle__tilt--tilt-sr { transform: rotate(10deg); }
 .cycle__tilt--tilt-r { transform: rotate(20deg); }
 
+.cycle__node--tillage .cycle__tilt { transform: rotate(-38deg); }
+.cycle__node--seeding .cycle__tilt { transform: rotate(-18deg); }
+.cycle__node--harvesting .cycle__tilt { transform: rotate(180deg); }
+.cycle__node--harvesting .cycle__face { transform: rotate(180deg); }
+.cycle__node--drying .cycle__tilt { transform: rotate(18deg); }
+.cycle__node--stocking .cycle__tilt { transform: rotate(38deg); }
+
+.cycle__node--tillage .cycle__face { transform: rotate(38deg); }
+.cycle__node--seeding .cycle__face { transform: rotate(18deg); }
+.cycle__node--drying .cycle__face { transform: rotate(-18deg); }
+.cycle__node--stocking .cycle__face { transform: rotate(-38deg); }
+
 .cycle__badge {
   position: relative;
-  width: 108px;
-  height: 96px;
-  border-radius: 30px;
+  width: 13.2cqw;
+  height: 11.6cqw;
+  border-radius: 2.8cqw;
   background: #fff200;
 }
 
@@ -118,101 +130,105 @@
 
 .cycle__node-in {
   position: absolute;
-  inset: 0 0 8px;
+  inset: 0 0 0.9cqw;
   display: grid;
   place-items: center;
-  border-radius: 28px 28px 24px 24px;
+  border-radius: 2.4cqw 2.4cqw 1.8cqw 1.8cqw;
   background: #ffffff;
 }
+
+.cycle__face { display: grid; place-items: center; }
 
 .cycle__label {
   position: absolute;
   top: 50%;
   color: #fff200;
-  font-size: 18px;
+  font-size: min(18px, 4.2cqw);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   white-space: nowrap;
 }
 
 .cycle__node--tillage .cycle__label,
-.cycle__node--seeding .cycle__label { right: calc(100% + 14px); transform: translateY(-50%); }
-.cycle__node--stocking .cycle__label,
-.cycle__node--drying .cycle__label { left: calc(100% + 14px); transform: translateY(-50%); }
-.cycle__node--harvesting .cycle__label { top: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
-
-.cycle__bridge { display: flex; justify-content: center; height: 96px; margin: 18px 0 22px; }
-.cycle__bridge-line {
-  display: block;
-  width: 12px;
-  height: 100%;
-  transform-origin: top center;
-  background: radial-gradient(circle, #fff200 3.4px, transparent 3.6px) center top / 12px 18px repeat-y;
+.cycle__node--seeding .cycle__label {
+  right: calc(100% + 2cqw);
+  left: auto;
+  text-align: right;
+  transform: translateY(-50%);
 }
 
-.cycle__dist { display: flex; flex-direction: column; align-items: center; }
-.cycle__ends {
+.cycle__node--tillage .cycle__label,
+.cycle__node--drying .cycle__label {
+  width: max-content;
+  max-width: 20cqw;
+  white-space: normal;
+}
+
+.cycle__node--stocking .cycle__label,
+.cycle__node--drying .cycle__label {
+  left: calc(100% + 2cqw);
+  right: auto;
+  text-align: left;
+  transform: translateY(-50%);
+}
+
+.cycle__node--tillage .cycle__label { right: calc(100% + 3cqw); }
+.cycle__node--stocking .cycle__label { left: calc(100% + 3cqw); }
+
+.cycle__node--harvesting .cycle__label {
+  top: calc(100% + 1cqw);
+  left: 50%;
+  right: auto;
+  width: max-content;
+  max-width: none;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.cycle__bridge {
   display: flex;
   justify-content: center;
-  gap: 84px;
-  margin-top: -34px;
+  height: 20cqw;
+  margin: 1cqw 0 2cqw;
 }
 
+.cycle__bridge-line {
+  display: block;
+  width: min(12px, 1.8cqw);
+  height: min(12px, 1.8cqw);
+  border-radius: 50%;
+  transform-origin: top center;
+  background: #fff200;
+  box-shadow:
+    0 4.4cqw 0 #fff200,
+    0 8.8cqw 0 #fff200,
+    0 13.2cqw 0 #fff200,
+    0 17.6cqw 0 #fff200;
+}
+
+.cycle__dist { display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+.cycle__ends {
+  display: flex;
+  justify-content: space-between;
+  width: 54%;
+  margin-top: -11cqw;
+}
+
+.cycle__end { position: relative; z-index: 4; }
 .cycle__end-in { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+.cycle__end:first-child .cycle__tilt { transform: rotate(-128deg); }
+.cycle__end:last-child .cycle__tilt { transform: rotate(128deg); }
+.cycle__end:first-child .cycle__face { transform: rotate(128deg); }
+.cycle__end:last-child .cycle__face { transform: rotate(-128deg); }
+
 .cycle__end .cycle__label {
   position: static;
-  margin-top: 12px;
+  margin-top: 1.4cqw;
   transform: none;
-}
-
-@media (max-width: 860px) {
-  .cycle__fan { height: 500px; }
-  .cycle__orb-in { width: 180px; height: 180px; padding-bottom: 20px; }
-  .cycle__orb-in--dist { width: 170px; height: 170px; }
-  .cycle__word { font-size: 20px; }
-  .cycle__badge { width: 92px; height: 82px; }
-  .cycle__glyph { width: 30px; height: 30px; }
-  .cycle__node--tillage { left: 20%; }
-  .cycle__node--stocking { left: 80%; }
-  .cycle__node--seeding { left: 32%; }
-  .cycle__node--drying { left: 68%; }
-  .cycle__label { font-size: 16px; }
-  .cycle__node--drying .cycle__label { white-space: normal; width: 92px; }
-}
-
-@media (max-width: 699px) {
-  .cycle { padding-bottom: 56px; }
-  .cycle__sky { height: 156px; padding-top: 22px; border-bottom-left-radius: 50% 84px; border-bottom-right-radius: 50% 84px; }
-  .cycle__logo { height: 72px; }
-  .cycle__board { width: min(420px, calc(100% - 16px)); }
-  .cycle__fan { height: 560px; }
-  .cycle__orb--prod { top: 26%; }
-  .cycle__orb-in, .cycle__orb-in--dist { width: 148px; height: 148px; gap: 2px; padding-bottom: 16px; }
-  .cycle__word { font-size: 16px; }
-  .cycle__glyph, .cycle__glyph--hub { width: 26px; height: 26px; }
-  .cycle__badge { width: 76px; height: 68px; border-radius: 20px; }
-  .cycle__node-in { inset: 0 0 6px; border-radius: 18px 18px 16px 16px; }
-  .cycle__node--tillage { top: 34%; left: 24%; }
-  .cycle__node--stocking { top: 34%; left: 76%; }
-  .cycle__node--seeding { top: 54%; left: 28%; }
-  .cycle__node--drying { top: 54%; left: 72%; }
-  .cycle__node--harvesting { top: 82%; }
-  .cycle__label {
-    top: calc(100% + 4px);
-    right: auto;
-    left: 50%;
-    width: 100px;
-    font-size: 16px;
-    text-align: center;
-    white-space: normal;
-    transform: translateX(-50%);
-  }
-  .cycle__node--tillage .cycle__label,
-  .cycle__node--seeding .cycle__label,
-  .cycle__node--stocking .cycle__label,
-  .cycle__node--drying .cycle__label { right: auto; left: 50%; transform: translateX(-50%); }
-  .cycle__bridge { height: 72px; margin-top: 36px; }
-  .cycle__ends { gap: 28px; }
+  font-size: min(18px, 4.2cqw);
 }
 
 @media (prefers-reduced-motion: reduce) {

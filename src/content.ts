@@ -1,5 +1,5 @@
 export const company = 'Rijstfabrieken Manglie NV'
-export const established = 1950
+export const established = 1951
 
 export const logo = '/manglie-logo.avif'
 

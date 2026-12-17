@@ -27,18 +27,42 @@ export type Copy = {
     show: string
     dots: string
     section: string
-    packs: Record<string, { pack: string; text: string; alt: string }>
+    packs: Record<string, { title: string; pack: string; text: string; alt: string }>
   }
   operations: {
     label: string
     scroll: string
     items: Record<string, { title: string; text: string; alt: string }>
+    diagram: {
+      production: string
+      distribution: string
+      tillage: string
+      seeding: string
+      harvesting: string
+      drying: string
+      stocking: string
+      local: string
+      export: string
+    }
   }
   why: {
     kicker: string
     title: string
     emphasis: string
     items: { number: string; title: string; text: string }[]
+  }
+  firms: { title: string }
+  legacy: {
+    kicker: string
+    title: string
+    lead: string
+    operation: string
+    quality: string
+    ethic: string
+    about: string
+    slogan: string
+    buildingAlt: string
+    officeAlt: string
   }
   contact: {
     title: string
@@ -74,6 +98,7 @@ export type Copy = {
     values: string
     sluisTitle: string
     sluis: string
+    missionTitle: string
     factsTitle: string
     buildingAlt: string
     statueAlt: string
@@ -103,7 +128,7 @@ const en: Copy = {
     enquire: 'Enquire',
   },
   hero: {
-    kicker: 'Rijstfabrieken Manglie NV · Est. 1950',
+    kicker: 'Rijstfabrieken Manglie NV · Est. 1951',
     line1: 'Rooted in Nature.',
     line2: 'Made for the World.',
     copy: 'Rice selected and prepared for kitchens in the Netherlands and abroad. A quiet standard, held in every pack.',
@@ -129,31 +154,37 @@ const en: Copy = {
     section: 'Manglie products',
     packs: {
       'long-grain-super': {
+        title: 'Super Rice',
         pack: '1 KG, 2 KG, 5 KG, 10 KG & 25 KG',
         text: 'This is the most delicious rice. It consists only of whole white grains.',
         alt: 'Manglie Long Grain Super rice in its original yellow 25 kg pack',
       },
       'semi-super': {
+        title: 'Semi Super Rice',
         pack: '1 KG, 2 KG, 5 KG, 10 KG & 25 KG',
         text: 'The semi-super rice is the second best rice after the super-rice. The packaging contains whole and ¾ grains.',
         alt: 'Manglie Semi Super rice in its original blue 25 kg pack',
       },
       'super-geel': {
+        title: 'Super Yellow Rice',
         pack: '25 KG',
         text: 'These whole grains of brownish yellow padie taste different from the normal white semi quality rice.',
         alt: 'Manglie Super Geel Arroz Amarello rice in its original 25 kilo pack',
       },
       'breuk-iii': {
+        title: 'Broken Rice III',
         pack: '10 KG & 25 KG',
         text: 'The packaging of broken-rice III contains only half grains, which is still nourishing.',
         alt: 'Manglie Breuk III rice in its original green 25 kg pack',
       },
       'breuk-i': {
+        title: 'Broken Rice I',
         pack: '10 KG & 25 KG',
         text: 'Broken rice I contains quarter grains and smaller. This specific rice is only useful for chickens, dogs, pigs and many more.',
         alt: 'Manglie Breuk I rice in its original red 25 kg pack',
       },
       slijpmeel: {
+        title: 'Rice Bran',
         pack: '30 KG',
         text: 'The result of polishing white rice brings out the best rice for your cows, ducks, pigs and many more cattle.',
         alt: 'Manglie Slijpmeel in its original 30 kg pack',
@@ -190,6 +221,17 @@ const en: Copy = {
         alt: 'Packed Manglie rice being loaded for distribution',
       },
     },
+    diagram: {
+      production: 'Production',
+      distribution: 'Distribution',
+      tillage: 'Tillage',
+      seeding: 'Seeding',
+      harvesting: 'Harvesting',
+      drying: 'Drying & Peeling',
+      stocking: 'Stocking',
+      local: 'Local',
+      export: 'Export',
+    },
   },
   why: {
     kicker: 'Why Manglie',
@@ -202,6 +244,19 @@ const en: Copy = {
       { number: '04', title: 'Distribution', text: 'We deliver our rice products to our customers.' },
       { number: '05', title: 'Consumption', text: 'Our rice products are consumed by our customers.' },
     ],
+  },
+  firms: { title: 'Our Companies' },
+  legacy: {
+    kicker: '60+ Years',
+    title: 'Our Legacy',
+    lead: 'We have produced rice with love and care for more than 60 years.',
+    operation: 'More About Operation',
+    quality: 'Discipline and dedication is our only fuel for consistent quality. This consistent effort for quality and refined production is a result of 60 years of experience and expertise. We are the trusted rice producer of the Caribbean.',
+    ethic: 'Our work ethic speaks for itself. A clean and organized company has always been our priority. The soil of Suriname and its fertility is a blessing we pass on to our loyal consumers.',
+    about: 'More About Us',
+    slogan: 'The Caribbean Rice Giant!',
+    buildingAlt: 'Manglie headquarters',
+    officeAlt: 'Manglie office reception',
   },
   contact: {
     title: "Let's Connect",
@@ -244,6 +299,7 @@ const en: Copy = {
     values: 'Everyone is treated as an equal and deserves a work environment which serves a larger purpose to be clean, organized and hard working at all times. This is the undying passion of Mr. Imro Manglie. He maintained his ideology since the very beginning of this company which has now become like a landmark for Suriname.',
     sluisTitle: 'De Sluis',
     sluis: "Manglie's successes were crossing borders. During our establishment in the Netherlands, we encountered financial restrictions. To tackle these problems, we conducted a thorough market research. We decided to expand our objectives to transshipment and processing of food products. The cocoa sector happened to be a strategic choice, because our rice silos could also store cocoa beans. De Sluis took birth and functions now as our warehouse to distribute raw cocoa beans as well as packaged rice.",
+    missionTitle: 'Mission',
     factsTitle: 'INTERESTING FACTS ABOUT US',
     buildingAlt: 'Manglie company building',
     statueAlt: 'Statue of the founder, Mr. Manglie',
@@ -277,7 +333,7 @@ const nl: Copy = {
     enquire: 'Aanvragen',
   },
   hero: {
-    kicker: 'Rijstfabrieken Manglie NV · Est. 1950',
+    kicker: 'Rijstfabrieken Manglie NV · Est. 1951',
     line1: 'Geworteld in de natuur.',
     line2: 'Gemaakt voor de wereld.',
     copy: 'Rijst geselecteerd en bereid voor keukens in Nederland en daarbuiten. Een stille standaard, in elke verpakking.',
@@ -303,33 +359,39 @@ const nl: Copy = {
     section: 'Manglie-producten',
     packs: {
       'long-grain-super': {
+        title: 'Super Rijst',
         pack: '1 KG, 2 KG, 5 KG, 10 KG & 25 KG',
-        text: 'Dit is de lekkerste rijst. Hij bestaat alleen uit hele witte korrels.',
+        text: 'Dit is de lekkerste rijst. Het bestaat alleen uit hele witte granen.',
         alt: 'Manglie Long Grain Super rijst in de originele gele verpakking van 25 kg',
       },
       'semi-super': {
+        title: 'Semi Super Rijst',
         pack: '1 KG, 2 KG, 5 KG, 10 KG & 25 KG',
-        text: 'De semi-super rijst is de op een na beste rijst na de superrijst. De verpakking bevat hele en ¾ korrels.',
+        text: 'De semi-super rijst is de tweede beste rijst na de super rijst. De verpakking bevat hele en ¾ granen.',
         alt: 'Manglie Semi Super rijst in de originele blauwe verpakking van 25 kg',
       },
       'super-geel': {
+        title: 'Super Geel Rijst',
         pack: '25 KG',
-        text: 'Deze hele korrels van bruingele padie smaken anders dan de normale witte semi-kwaliteitsrijst.',
+        text: 'Deze volle granen van bruingele padie smaken anders dan de normale witte rijst van halve kwaliteit.',
         alt: 'Manglie Super Geel Arroz Amarello rijst in de originele verpakking van 25 kilo',
       },
       'breuk-iii': {
+        title: 'Breuk Ⅲ',
         pack: '10 KG & 25 KG',
-        text: 'De verpakking van breukrijst III bevat alleen halve korrels, die nog steeds voedzaam zijn.',
+        text: 'De verpakking van breukrijst Ⅲ bevat slechts halve granen, wat toch voedzaam is.',
         alt: 'Manglie Breuk III rijst in de originele groene verpakking van 25 kg',
       },
       'breuk-i': {
+        title: 'Breuk Ⅰ',
         pack: '10 KG & 25 KG',
-        text: 'Breukrijst I bevat kwartkorrels en kleiner. Deze rijst is alleen geschikt voor kippen, honden, varkens en nog veel meer.',
+        text: 'Breukrijst Ⅰ bevat kwartkorrels en kleiner. Deze specifieke rijst is alleen geschikt voor kippen, honden, varkens en nog veel meer.',
         alt: 'Manglie Breuk I rijst in de originele rode verpakking van 25 kg',
       },
       slijpmeel: {
+        title: 'Slijpmeel',
         pack: '30 KG',
-        text: 'Het polijsten van witte rijst levert de beste rijst voor uw koeien, eenden, varkens en nog veel meer vee.',
+        text: 'Het resultaat van het polijsten van witte rijst levert de beste rijst op voor uw koeien, doksen, varkens, ganzen.',
         alt: 'Manglie Slijpmeel in de originele verpakking van 30 kg',
       },
     },
@@ -364,6 +426,17 @@ const nl: Copy = {
         alt: 'Verpakte Manglie-rijst die wordt geladen voor distributie',
       },
     },
+    diagram: {
+      production: 'Productie',
+      distribution: 'Distributie',
+      tillage: 'Grond-bewerking',
+      seeding: 'Zaaien',
+      harvesting: 'Oogsten',
+      drying: 'Drogen & Pellen',
+      stocking: 'Bewaren',
+      local: 'Lokaal',
+      export: 'Export',
+    },
   },
   why: {
     kicker: 'Waarom Manglie',
@@ -376,6 +449,19 @@ const nl: Copy = {
       { number: '04', title: 'Distributie', text: 'We leveren onze rijstproducten aan onze klanten.' },
       { number: '05', title: 'Consumptie', text: 'Onze rijstproducten worden geconsumeerd door onze klanten.' },
     ],
+  },
+  firms: { title: 'Onze Bedrijven' },
+  legacy: {
+    kicker: '60+ jaar',
+    title: 'Ons erfgoed',
+    lead: 'Al meer dan 60 jaar produceren we rijst met liefde en zorg.',
+    operation: 'Meer over operaties',
+    quality: 'Discipline en toewijding zijn onze enige brandstof voor constante kwaliteit. Deze voortdurende inzet voor kwaliteit en verfijnde productie is het resultaat van 60 jaar ervaring en expertise. Wij zijn de vertrouwde rijstproducent van het Caribisch gebied.',
+    ethic: 'Onze werkethiek spreekt voor zich. Een schoon en georganiseerd bedrijf is altijd onze prioriteit geweest. De bodem van Suriname en haar vruchtbaarheid is een zegen die we doorgeven aan onze trouwe consumenten.',
+    about: 'Meer over ons',
+    slogan: 'De Caribische rijstreus!',
+    buildingAlt: 'Hoofdkantoor van Manglie',
+    officeAlt: 'Receptie van Manglie',
   },
   contact: {
     title: 'Laten we contact maken',
@@ -418,6 +504,7 @@ const nl: Copy = {
     values: 'Iedereen wordt als gelijk behandeld en verdient een werkomgeving die een groter doel dient om ten allen tijde schoon, georganiseerd en hard te werken. Dit is de onsterfelijke passie van Mr. Imro Manglie. Hij handhaafde zijn ideologie sinds het allereerste begin van dit bedrijf dat nu een mijlpaal voor Suriname is geworden.',
     sluisTitle: 'De Sluis',
     sluis: 'De successen van Manglie waren grensoverschrijdend. Tijdens onze vestiging in Nederland kwamen we financiële beperkingen tegen. Om deze problemen aan te pakken, hebben we een gedegen marktonderzoek gedaan. We besloten onze doelstellingen uit te breiden naar de overslag en verwerking van voedingsproducten. De cacaosector was toevallig een strategische keuze, omdat onze rijstsilo’s ook cacaobonen konden opslaan. De Sluis werd geboren en fungeert nu als ons magazijn voor distribueren van rauwe cacaobonen en verpakte rijst.',
+    missionTitle: 'Onze missie',
     factsTitle: 'INTERESSANTE FEITEN OVER ONS',
     buildingAlt: 'Bedrijfsgebouw van Manglie',
     statueAlt: 'Standbeeld van de oprichter, dhr. Manglie',

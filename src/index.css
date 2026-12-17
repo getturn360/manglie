@@ -1,17 +1,47 @@
+@font-face {
+  font-family: "avenir-lt-w01_85-heavy1475544";
+  src: url("https://static.parastorage.com/fonts/v2/74290729-59ae-4129-87d0-2eec3974dce1/v1/avenir-lt-w01_85-heavy1475544.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+0160-0161, U+0178, U+017D-017E, U+0192, U+0237, U+02C6-02C7, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122;
+}
+
+@font-face {
+  font-family: "barlow-medium";
+  src: url("https://static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/barlow/v1/ZqlneECqpsd9SXlmAsD2E1tXRa8TVwTICgirnJhmVJw.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "helvetica-w01-light";
+  src: url("https://static.parastorage.com/fonts/v2/8eac109b-0fa9-42bf-a305-43e471e23779/v1/helvetica-w01-light.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+000D, U+0020-007E, U+00A0-00FF, U+0152-0153, U+0160-0161, U+0178, U+017D-017E, U+0192, U+02C6, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122;
+}
+
 :root {
-  --forest: #173d2b;
-  --leaf: #63864b;
-  --gold: #d6b44c;
-  --ivory: #f5f2e9;
-  --beige: #e8e1d1;
-  --ink: #202820;
-  --font-heading: "Abril Fatface", serif;
-  --font-body: "DM Sans", sans-serif;
+  --blue: #1f419b;
+  --yellow: #fff200;
+  --white: #ffffff;
+  --forest: #1f419b;
+  --leaf: #1f419b;
+  --gold: #fff200;
+  --ivory: #ffffff;
+  --beige: #ffffff;
+  --ink: #1f419b;
+  --font-heading: "avenir-lt-w01_85-heavy1475544", sans-serif;
+  --font-ui: "barlow-medium", sans-serif;
+  --font-body: "helvetica-w01-light", sans-serif;
   --serif: var(--font-heading);
   --sans: var(--font-body);
   font-family: var(--font-body);
   color: var(--ink);
-  background: var(--ivory);
+  background: var(--white);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -20,12 +50,14 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; }
 html, body { overflow-x: clip; }
-body { margin: 0; min-width: 320px; background: var(--ivory); color: #000000; font-family: var(--font-body); font-size: 18px; line-height: 1.6; }
+body { margin: 0; min-width: 320px; background: var(--white); color: var(--blue); font-family: var(--font-body); font-size: 18px; line-height: 1.6; }
 h1, h2, h3, h4, h5, h6, p { margin-top: 0; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 0; line-height: 1.15; }
+p, li, input, textarea, select { font-family: var(--font-body); }
 a { color: inherit; text-decoration: none; }
-button, input, textarea, select { font-family: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; }
+button, .btn { font-family: var(--font-ui); font-size: inherit; font-weight: 400; line-height: inherit; }
+input, textarea, select { font-size: inherit; font-weight: 400; line-height: inherit; }
 img, video { display: block; max-width: 100%; }
 button { cursor: pointer; }
-::selection { background: #fff200; color: #1f419b; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+::selection { background: var(--yellow); color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

@@ -3,9 +3,11 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { Close } from './components/Close'
+import { Companies } from './components/Companies'
 import { Cursor } from './components/Cursor'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
+import { Legacy } from './components/Legacy'
 import { Loader } from './components/Loader'
 import { Navbar } from './components/Navbar'
 import { Operations } from './components/Operations'
@@ -114,10 +116,12 @@ export default function App() {
         {page === 'about' ? <Suspense fallback={null}><AboutPage /></Suspense> : page === 'contact' ? <Suspense fallback={null}><ContactPage /></Suspense> : page === 'products' ? <Suspense fallback={null}><ProductsPage /></Suspense> : (
           <>
             <Hero alive={ready} />
+            <Legacy />
+            <Operations />
             <Story />
             <Products />
-            <Operations />
             <Why />
+            <Companies />
             <Close />
           </>
         )}

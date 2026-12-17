@@ -21,7 +21,7 @@ const catalogue = [
   {
     id: 'super-geel',
     title: 'Super Yellow Rice',
-    text: 'These whole grains of brownish yellow padi taste different from the normal white semi quality rice.',
+    text: 'These whole grains of brownish yellow padie taste different from the normal white semi quality rice.',
     pack: '25 KG',
   },
   {
@@ -72,7 +72,7 @@ const empty: Fields = {
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function ProductsPage() {
-  const { lang } = useI18n()
+  const { lang, t } = useI18n()
   const rootRef = useRef<HTMLElement>(null)
   const nl = lang === 'nl'
   const [fields, setFields] = useState<Fields>(empty)
@@ -195,7 +195,7 @@ export function ProductsPage() {
         <img src="/hero/product.png" alt="Manglie Long Grain Super and Breuk III rice packs" width={1252} height={800} decoding="async" />
         <p>
           {nl ? (
-            <>Als <strong>leider</strong> in de rijstproductie brengen we verschillende soorten rijst op de markt. We hebben het ook mogelijk gemaakt voor de <strong>boeren</strong> om hun vee te voeden met onze rijst. Als u verder leest, ziet u alle soorten rijst die we op onze velden produceren.</>
+            <>Wij brengen verschillende soorten rijst op de markt. We maken het ook mogelijk voor de boeren om hun vee te voeren met onze rijst. Als je verder leest, zie je allerlei soorten rijst die we op onze velden produceren.</>
           ) : (
             <>As the <strong>leader</strong> in rice production, we bring different kinds of rice to the market. We also made it possible for the <strong>farmers</strong> to feed their cattle with our rice. If you read further, you’ll see all kinds of rice we produce in our fields.</>
           )}
@@ -208,8 +208,8 @@ export function ProductsPage() {
               <img src={images[item.id]} alt={alts[item.id]} width={480} height={480} />
             </div>
             <div className="catalog__body">
-              <h2>{item.title}</h2>
-              <p>{item.text}</p>
+              <h2>{t.products.packs[item.id].title}</h2>
+              <p>{t.products.packs[item.id].text}</p>
               <p className="catalog__pack"><span>{copy.packaging}</span> {item.pack}</p>
             </div>
           </article>
@@ -246,7 +246,7 @@ export function ProductsPage() {
               {catalogue.map((item) => (
                 <label key={item.id}>
                   <input type="checkbox" name="products" value={item.title} checked={chosen.includes(item.id)} onChange={() => toggle(item.id)} />
-                  {item.title}
+                  {t.products.packs[item.id].title}
                 </label>
               ))}
             </div>

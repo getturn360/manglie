@@ -174,9 +174,9 @@ export function Products() {
   return (
     <section className={`products ${still ? 'is-still' : ''}`} id="products" ref={rootRef} aria-roledescription="carousel" aria-label={t.products.section}>
       <div className="products__head">
-        <p className="kicker"><span />{t.products.kicker}</p>
+        {/* <p className="kicker"><span />{t.products.kicker}</p> */}
         <h2>{t.products.titleBefore}{t.products.titleMark}{t.products.titleAfter}</h2>
-        <p>{t.products.intro}</p>
+        {/* <p>{t.products.intro}</p> */}
       </div>
       <div
         className={`showcase ${animate && !still ? 'is-animated' : ''}`}
@@ -229,7 +229,7 @@ export function Products() {
                   className={className}
                   data-place={place}
                   style={style}
-                  aria-label={`${t.products.show} ${item.title}`}
+                  aria-label={`${t.products.show} ${t.products.packs[item.id].title}`}
                   onClick={() => go(distance)}
                   onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHoverId(item.id) }}
                   onPointerLeave={() => setHoverId((current) => (current === item.id ? null : current))}
@@ -248,7 +248,7 @@ export function Products() {
         </div>
         <div className="showcase__copy" key={product.id} aria-live="polite">
           <p className="showcase__pack">{shown.pack}</p>
-          <h3 className="showcase__title">{product.title}</h3>
+          <h3 className="showcase__title">{shown.title}</h3>
           <p className="showcase__text">{shown.text}</p>
           <button type="button" className="showcase__cta" onClick={() => enquire(product.title)}>{t.products.view}</button>
         </div>
@@ -258,7 +258,7 @@ export function Products() {
               key={item.id}
               type="button"
               role="tab"
-              aria-label={item.title}
+              aria-label={t.products.packs[item.id].title}
               aria-selected={index === active}
               className={index === active ? 'is-on' : ''}
               onClick={() => goTo(index)}

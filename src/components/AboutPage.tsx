@@ -113,7 +113,10 @@ export function AboutPage() {
 
       <section className="about-values">
         <div className="about-split">
-          <p className="about-reveal about-copy">{aboutCopy.values}</p>
+          <div className="about-reveal">
+            <h2>{aboutCopy.missionTitle}</h2>
+            <p className="about-copy">{aboutCopy.values}</p>
+          </div>
           <figure className="about-photo about-photo--wide about-reveal">
             <img src={aboutImages.production} alt={aboutCopy.productionAlt} loading="lazy" decoding="async" />
           </figure>
